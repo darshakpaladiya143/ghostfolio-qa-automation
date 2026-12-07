@@ -1,0 +1,11 @@
+node_modules/
+.env
+.auth/
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+perf/results/
+
+# Visual Studio workspace cache
+.vs/

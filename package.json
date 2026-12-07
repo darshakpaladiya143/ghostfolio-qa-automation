@@ -1,0 +1,36 @@
+{
+  "name": "ghostfolio-qa-automation",
+  "version": "1.0.0",
+  "description": "End-to-end QA automation showcase for Ghostfolio (open-source wealth management): UI, API, database, calculation and performance testing.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "preapp:up": "node scripts/check-docker.mjs",
+    "app:up": "docker compose -f docker/docker-compose.yml --env-file .env up -d --wait",
+    "app:down": "docker compose -f docker/docker-compose.yml --env-file .env down",
+    "app:reset": "docker compose -f docker/docker-compose.yml --env-file .env down -v",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:unit": "playwright test --project=unit",
+    "test:api": "playwright test --project=api",
+    "test:db": "playwright test --project=db",
+    "test:calc": "playwright test --project=calc",
+    "test:ui": "playwright test --project=ui",
+    "test:perf": "node scripts/run-k6.mjs",
+    "demo": "playwright test -c playwright.demo.config.ts --project=ui",
+    "report": "node scripts/open-report.mjs allure",
+    "report:playwright": "node scripts/open-report.mjs playwright"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.15.0",
+    "decimal.js": "^10.6.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.15.0",
+    "pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}
